@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakshi Singh | AI & ML Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= ROOT ================= */
+:root{
+    --bg:#0d1117;
+    --card:#161b22;
+    --neon1:#00f5ff;
+    --neon2:#ff00ff;
+    --text:#e6edf3;
+    --sub:#9da7b3;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* ================= NAV ================= */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 10%;
+    position:sticky;
+    top:0;
+    background:#0d1117;
+    z-index:1000;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    margin-left:20px;
+}
+
+/* ================= CYBER HEADINGS ================= */
+.cyber-heading{
+    font-size:3.8rem;
+    font-weight:900;
+    text-transform:uppercase;
+    text-align:center;
+    margin-bottom:50px;
+    letter-spacing:3px;
+    background:linear-gradient(90deg,var(--neon1),var(--neon2),var(--neon1));
+    background-size:200%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:neonMove 3s linear infinite;
+}
+
+@keyframes neonMove{
+    0%{background-position:0%}
+    100%{background-position:200%}
+}
+
+/* ================= HERO ================= */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:100px 10%;
+    gap:60px;
+    flex-wrap:wrap;
+}
+
+.hero-content{
+    flex:1;
+    min-width:300px;
+}
+
+.cyber-name{
+    font-size:7rem;     /* Bigger name */
+    font-weight:900;
+    text-transform:uppercase;
+    letter-spacing:5px;
+    margin-bottom:30px;
+    background:linear-gradient(90deg,var(--neon1),var(--neon2));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+
+.hero-image{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.hero-image img{
+    width:450px;
+    border-radius:25px;
+    padding:8px;
+    background:linear-gradient(135deg,var(--neon1),var(--neon2));
+    box-shadow:0 0 35px rgba(0,245,255,0.5);
+    animation:float 4s ease-in-out infinite;
+    transition:0.4s;
+}
+
+.hero-image img:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 50px rgba(255,0,255,0.8);
+}
+
+
+
+/* ================= BUTTON ================= */
+.btn{
+    display:inline-block;
+    padding:12px 24px;
+    background:var(--neon1);
+    color:black;
+    text-decoration:none;
+    border-radius:6px;
+    margin-right:10px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 0 15px var(--neon1);
+}
+
+/* ================= GRID ================= */
+section{
+    padding:100px 10%;
+}
+
+.grid{
+    display:grid;
+    gap:30px;
+}
+
+.grid-3{
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+}
+
+.card{
+    background:var(--card);
+    padding:25px;
+    border-radius:12px;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 30px rgba(0,245,255,0.2);
+}
+
+.cert-card{
+    border:1px solid rgba(0,245,255,0.3);
+    padding:20px;
+    border-radius:12px;
+    transition:0.4s;
+}
+
+.cert-card:hover{
+    box-shadow:0 0 25px rgba(255,0,255,0.3);
+    transform:scale(1.05);
+}
+
+.cert-card a{
+    display:inline-block;
+    margin-top:10px;
+    color:var(--neon1);
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* ================= CONTACT LINKS ================= */
+.contact-links a{
+    display:block;
+    margin-top:10px;
+    color:var(--neon1);
+    text-decoration:none;
+    font-weight:600;
+}
+
+.contact-links a:hover{
+    text-shadow:0 0 10px var(--neon1);
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+    .cyber-name{
+        font-size:3.5rem;
+        text-align:center;
+    }
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+
+/* ================= ABOUT SIDE BY SIDE ================= */
+
+.about-wrapper{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:60px;
+    flex-wrap:wrap;
+}
+
+.about-photo img{
+    width:280px;
+    border-radius:20px;
+    border:2px solid var(--neon1);
+    box-shadow:0 0 25px rgba(0,245,255,0.4);
+    transition:0.4s;
+}
+
+.about-photo img:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 40px rgba(255,0,255,0.6);
+}
+
+.about-content{
+    max-width:550px;
+    line-height:1.7;
+    font-size:1.05rem;
+}
+
+/* Mobile Responsive */
+@media(max-width:768px){
+    .about-wrapper{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+
+nav a:hover{
+    color: var(--neon1);
+}
+nav a:active{
+    text-decoration: underline;
+}
+
+
+/* ================= EDUCATION HORIZONTAL ================= */
+
+.education-wrapper{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.education-card{
+    background:var(--card);
+    border-radius:15px;
+    overflow:hidden;
+    width:320px;
+    transition:0.4s;
+}
+
+.education-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.education-content{
+    padding:20px;
+}
+
+.education-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 35px rgba(0,245,255,0.3);
+}
+
+/* Mobile */
+@media(max-width:768px){
+    .education-wrapper{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+
+.links{
+    display:inline-block;
+    margin-top:15px;
+    padding:8px 14px;
+    border:1px solid var(--neon1);
+    border-radius:6px;
+    color:var(--neon1);
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.links:hover{
+    background:var(--neon1);
+    color:black;
+    box-shadow:0 0 15px var(--neon1);
+}
+
+
+
+</style>
+</head>
+<body>
+
+<nav>
+    <h3>Sakshi Singh</h3>
+    <div>
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section id="hero" class="hero">
+
+    <div class="hero-content">
+        <h1 class="cyber-name">SAKSHI SINGH</h1>
+        <p>AI & ML Student | Building Real-World AI Systems | Seeking Internship Opportunities</p>
+        <pre>
+
+
+        </pre>
+        <a href="#projects" class="btn">View Projects</a>
+        <a href="My Resume.pdf" download class="btn">Download CV</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="pcoat.jpeg" alt="Sakshi Singh">
+    </div>
+
+</div>
+</section>
+
+
+<section id="about">
+    <h2 class="cyber-heading">About Me</h2>
+
+    <div class="about-wrapper">
+
+        <div class="about-photo">
+            <img src="profile1.jpeg" alt="Sakshi Singh">
+        </div>
+
+        <div class="about-content card">
+            <p>
+                B.Tech CSE (AI & ML) student focused on Python, Machine Learning,
+                and logical problem solving. Passionate about building real-world AI systems
+                and continuously improving technical and analytical skills.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="education">
+    <h2 class="cyber-heading">Education</h2>
+
+    <div class="education-wrapper">
+
+        <!-- University -->
+        <div class="education-card">
+            <img src="university.jpeg" alt="Uttarakhand Technical University">
+            <div class="education-content">
+                <h3>B.Tech CSE (AI & ML)</h3>
+                <pre>
+
+                </pre>
+                <p><strong>Veer Madho Singh Bhandari Uttarakhand Technical University</strong></p>
+                <pre>
+
+                </pre>
+                <p>2024 – 2028</p>
+                <p>Pursuing specialization in Artificial Intelligence & ML.</p>
+            </div>
+        </div>
+
+        <!-- Class 12 -->
+        <div class="education-card">
+            <img src="school.jpeg" alt="Saraswati Vidya Mandir">
+            <div class="education-content">
+                <h3>CBSE Class 12</h3>
+                <pre>
+
+                </pre>
+                <p><strong>Saraswati Vidya Mandir Senior Secondary School, Rambagh- Basti Uttar Pradesh</strong></p>
+                <pre>
+
+                </pre>
+                <p>2024</p>
+                <p>Secured 90.8%</p>
+            </div>
+        </div>
+
+        <!-- Class 10 -->
+        <div class="education-card">
+            <img src="school.jpeg" alt="Saraswati Vidya Mandir">
+            <div class="education-content">
+                <h3>CBSE Class 10</h3>
+                <pre>
+
+                </pre>
+                <p><strong>Saraswati Vidya Mandir Senior Secondary School, Rambagh- Basti Uttar Pradesh</strong></p>
+                <pre>
+                    
+                </pre>
+                <p>2022</p>
+                <p>Secured 94.6%</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+<section id="skills">
+    <h2 class="cyber-heading">Skills</h2>
+    <div class="grid grid-3">
+
+        <div class="card">
+            <h3>HTML, CSS</h3>
+        </div>
+
+        <div class="card">
+            <h3>Python</h3>
+        </div>
+
+    </div>
+</section>
+
+
+<section id="projects">
+    <h2 class="cyber-heading">Projects</h2>
+    <div class="grid grid-3">
+        <div class="card">
+    <h3>MathsApp</h3>
+    <p>
+        Web-based formula finder application designed to help students 
+        quickly access mathematical formulas across topics.
+
+        <a class="links" href="https://mathsformulafinder.vercel.app/" target="_blank">Click here to see project</a>
+    </p>
+    
+    </div>
+
+    <div class="card">
+    <h3>Hangman Game</h3>
+    <p>
+        Console-based Python game built to strengthen logic building, 
+        string manipulation, and loop control.
+
+        <a class="links" href="https://github.com/Sakshi-Singh-17/hungman_game" target="_blank" >Click here to see projects</a>
+    </p>
+    
+    </div>
+
+    <div class="card">
+    <h3>Basic Chatbot</h3>
+    <p>
+        Rule-based chatbot capable of responding to predefined user inputs 
+        using conditional logic and keyword matching.
+    </p>
+    </div>
+
+        <div class="card">
+        <h3>Password Generator</h3>
+        <p>
+        Python-based secure password generator using randomization 
+        techniques and character sets (uppercase, lowercase, digits, symbols).
+
+        <a class="links" href="https://github.com/Sakshi-Singh-17/password_generator" target="_blank" >Click here to see projects</a>
+        </p>
+        </div>
+
+        <div class="card">
+            <h3>Love Calculator</h3>
+            <p>
+            Python-based fun compatibility calculator that analyzes 
+            letter frequency from two names using string manipulation 
+            and logical counting techniques.
+
+            <a class="links" href="https://github.com/Sakshi-Singh-17/love_calculator" target="_blank">
+            Click here to see project
+            </a>
+            </p>
+        </div>
+
+
+        <div class="card">
+        <h3>Rock Paper Scissors Game</h3>
+        <p>
+        Command-line game implementing user input handling, 
+        conditional logic, and basic game flow control.
+
+        <a class="links" href="https://github.com/Sakshi-Singh-17/rock_paper_scissor" target="_blank" >Click here to see projects</a>
+        </p>
+        </div>
+
+        <div class="card">
+        <h3>Calculator</h3>
+        <p>
+        Command-line calculator supporting basic arithmetic operations 
+        with conditional logic and loop-based user interaction.
+
+        <a class="links" href="https://github.com/Sakshi-Singh-17/Calculator" target="_blank">Click here to see projects</a>
+        </p>
+        </div>
+
+        <div class="card">
+        <h3>ChronoDays</h3>
+        <p>
+        Python program that calculates the number of days in a month, 
+        including leap year logic and dictionary-based data handling.
+
+        <a class="links" href="https://github.com/Sakshi-Singh-17/ChronoDays" target="_blank">Click here to see projects</a>
+        </p>
+        </div>
+
+        <div class="card">
+        <h3>Caesar Cipher</h3>
+        <p>
+        Encryption and decryption tool implementing character shifting, 
+        ASCII manipulation, and modular arithmetic logic.
+
+        <a class="links" href="https://github.com/Sakshi-Singh-17/Caesar_Cipher" target="_blank">Click here to see projects</a>
+        </p>
+        </div>
+
+        <div class="card">
+        <h3>Guess The Number</h3>
+        <p>
+        Interactive number guessing game using random number generation, 
+        loops, and conditional statements for game flow control.
+
+        <a class="links" href="https://github.com/Sakshi-Singh-17/Guess_the_number" target="_blank">Click here to see projects</a>
+        </p>
+        </div>
+
+        <div class="card">
+        <h3>Silent Auction Program</h3>
+        <p>
+        Console-based bidding system that collects multiple bids and 
+        determines the highest bidder using list manipulation and iteration.
+
+        <a class="links" href="https://github.com/Sakshi-Singh-17/Silent_Aution" target="_blank">Click here to see projects</a>
+        </p>
+        </div>
+
+        <div class="card">
+            <h3>Quiz Application</h3>
+            <p>
+                A console-based quiz application that presents multiple-choice 
+                questions, evaluates user responses, and displays the final score. 
+                Built using Python with strong focus on control flow and data handling.
+            </p>
+
+            <a class="links" 
+                href="https://github.com/Sakshi-Singh-17/Quiz_Project" 
+                target="_blank">
+                View Project on GitHub
+             </a>
+        </div>
+
+    </div>
+</section>
+
+
+<section id="certificates">
+    <h2 class="cyber-heading">Certificates</h2>
+    <div class="grid grid-3">
+
+        <div class="cert-card">
+            <h3>Python Basics</h3>
+            <p>HackerRank</p>
+        </div>
+
+        <div class="cert-card">
+            <h3>Elements of AI</h3>
+            <p>University of Helsinki</p>
+        </div>
+
+        <div class="cert-card">
+            <h3>Generative AI for All</h3>
+            <p>Infosys Springboard</p>
+        </div>
+
+        <div class="cert-card">
+            <h3>Artificial Intelligence</h3>
+            <p>Infosys Springboard</p>
+        </div>
+
+        <div class="cert-card">
+            <h3>Artificial Intelligence for All</h3>
+            <p>Infosys Springboard</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="cyber-heading">Contact</h2>
+    <div class="card contact-links">
+        
+        <p>
+            Email: 
+            <a href="mailto:singhsakshii1708@gmail.com">
+                singhsakshii1708@gmail.com
+            </a>
+        </p>
+
+        <p>Location: Dehradun, India</p>
+
+        <a href="https://www.linkedin.com/in/sakshi-singh-ss17" target="_blank">
+            LinkedIn Profile
+        </a>
+
+        <a href="https://github.com/Sakshi-Singh-17" target="_blank">
+            GitHub Profile
+        </a>
+
+    </div>
+</section>
+
+
+<footer style="text-align:center;padding:40px;background:#0a0f14;">
+© 2026 Sakshi Singh | Portfolio
+</footer>
+
+</body>
+</html>
